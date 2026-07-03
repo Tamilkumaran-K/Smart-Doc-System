@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartDocSystem</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+</head>
+<body style="min-height:100vh;">
+
+    <!-- 🔹 Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg px-4 shadow-sm custom-navbar">
+        <a class="navbar-brand fw-bold" href="/">SmartDocSystem</a>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+
+            {% if session.get("admin") %}
+                <a href="/admin" class="btn btn-outline-primary btn-sm">Admin Dashboard</a>
+                <a href="/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+            {% else %}
+                <a href="/login" class="btn btn-outline-dark btn-sm">Admin Login</a>
+            {% endif %}
+
+            <button onclick="toggleDarkMode()" id="themeToggle" class="btn btn-dark btn-sm">
+                Toggle Dark Mode
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- 🔹 Main Content -->
+    <div class="container-fluid py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-sm-10">
+
+                <h1 class="fw-bold text-center mb-5 app-title">
+                    Smart Doc System
+                </h1>
+
+                {% block content %}{% endblock %}
+
+            </div>
+        </div>
+    </div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    const btn = document.getElementById("themeToggle");
+
+    if (document.body.classList.contains("dark-mode")) {
+        btn.classList.remove("btn-dark");
+        btn.classList.add("btn-light");
+        localStorage.setItem("theme", "dark");
+    } else {
+        btn.classList.remove("btn-light");
+        btn.classList.add("btn-dark");
+        localStorage.setItem("theme", "light");
+    }
+}
+
+/* Apply saved theme on page load */
+window.onload = function() {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        const btn = document.getElementById("themeToggle");
+        btn.classList.remove("btn-dark");
+        btn.classList.add("btn-light");
+    }
+};
+</script>
+
+    <script src="{{ url_for('static', filename='js/autofill.js') }}"></script>
+</body>
+</html>

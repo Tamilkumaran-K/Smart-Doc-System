@@ -1,0 +1,74 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ========================
+# Virtual Environment
+# ========================
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# ========================
+# Environment Variables
+# ========================
+.env
+.env.*
+*.env
+secrets.env
+
+# ========================
+# Database (SQLite)
+# ========================
+*.db
+*.sqlite
+*.sqlite3
+
+# ========================
+# Uploaded Files
+# ========================
+uploads/
+
+# ========================
+# IDE / Editor
+# ========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ========================
+# OS Files
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Logs
+# ========================
+*.log
+logs/
+
+# ========================
+# Temp / Cache
+# ========================
+*.tmp
+*.cache
+.pytest_cache/

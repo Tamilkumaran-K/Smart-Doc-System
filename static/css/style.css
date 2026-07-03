@@ -1,0 +1,195 @@
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 100%;
+}
+
+/* =========================
+   TITLE STYLING
+========================= */
+
+.app-title {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-top: 40px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .app-title {
+    color: #f8fafc;
+}
+
+/* =========================
+   LIGHT MODE BACKGROUND
+========================= */
+
+body:not(.dark-mode) {
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+}
+
+/* =========================
+   DARK MODE GLOBAL
+========================= */
+
+.dark-mode {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* =========================
+   CARD STYLING
+========================= */
+
+.card {
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .card {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+/* =========================
+   INPUT STYLING
+========================= */
+
+input,
+textarea {
+    transition: all 0.2s ease;
+}
+
+/* DARK MODE INPUTS */
+.dark-mode input,
+.dark-mode textarea {
+    background: #334155;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+}
+
+/* LIGHT MODE INPUTS */
+body:not(.dark-mode) input,
+body:not(.dark-mode) textarea {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+body:not(.dark-mode) input:focus,
+body:not(.dark-mode) textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+/* =========================
+   BUTTONS (DARK MODE FIX)
+========================= */
+
+.dark-mode .btn-primary {
+    background-color: #2563eb;
+    border: none;
+}
+
+.dark-mode .btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.dark-mode .btn-success {
+    background-color: #059669;
+    border: none;
+}
+
+.dark-mode .btn-success:hover {
+    background-color: #047857;
+}
+
+/* =========================
+   HARD OVERRIDE CONFIDENCE
+========================= */
+
+span.confidence {
+    display: block !important;
+    margin-top: 8px !important;
+    padding: 4px 10px !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+    opacity: 1 !important;
+}
+
+/* LIGHT MODE */
+body:not(.dark-mode) span.confidence {
+    background: rgba(71, 85, 105, 0.12) !important;
+    color: #1e293b !important;
+}
+
+/* DARK MODE */
+.dark-mode span.confidence {
+    background: rgba(34, 211, 238, 0.35) !important;
+    color: #22d3ee !important;
+}
+/* =========================
+   SMOOTH TRANSITIONS
+========================= */
+
+* {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =========================
+   NAVBAR DARK MODE SUPPORT
+========================= */
+
+.custom-navbar {
+    background: #ffffff;
+    transition: background 0.3s ease;
+}
+
+.dark-mode .custom-navbar {
+    background: #1e293b !important;
+}
+
+.dark-mode .custom-navbar a,
+.dark-mode .custom-navbar .navbar-brand {
+    color: #f8fafc !important;
+}
+/* =========================
+   ADMIN TABLE DARK MODE
+========================= */
+
+.dark-mode table {
+    color: #e2e8f0 !important;
+}
+
+.dark-mode .table {
+    background-color: #1e293b !important;
+}
+
+.dark-mode .table thead {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+.dark-mode .table tbody tr {
+    background-color: #1e293b !important;
+}
+
+.dark-mode .table-bordered td,
+.dark-mode .table-bordered th {
+    border-color: #475569 !important;
+}
+
+.dark-mode .card {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}

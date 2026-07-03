@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<form method="GET" action="/admin">
+    <input type="text" name="search" placeholder="Search by Email">
+    <button type="submit">Search</button>
+    {% if session.role == "super_admin" %}
+    <a href="/export">
+        <button type="button">Export CSV</button>
+    </a>
+    {% endif %}
+</form>
+<h3>Analytics</h3>
+<p>Total Users: {{ stats.total_users }}</p>
+<p>Active Days: {{ stats.active_days }}</p>
+<div class="card shadow p-4 mt-4">
+    <div class="table-responsive">
+        <a href="/add" class="btn btn-success mb-3">Add New Entry</a>
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>College</th>
+                    <th>Name Conf</th>
+                    <th>Email Conf</th>
+                    <th>Phone Conf</th>
+                    <th>College Conf</th>
+                    <th>Timestamp</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user[0] }}</td>
+                    <td>{{ user[1] }}</td>
+                    <td>{{ user[2] }}</td>
+                    <td>{{ user[3] }}</td>
+                    <td>{{ user[4] }}</td>
+                    <td>{{ user[5] }}</td>
+                    <td>{{ user[6] }}</td>
+                    <td>{{ user[7] }}</td>
+                    <td>{{ user[8] }}</td>
+                    <td>{{ user[9] }}</td>
+
+                        <td>
+                            <a href="/edit/{{ user[0] }}" class="btn btn-sm btn-warning">Edit</a>
+                            <form method="POST" action="/delete/{{ user[0] }}">
+                                <button class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<hr style="margin:30px 0;">
+
+<h3>User Statistics Chart</h3>
+<canvas id="usersChart" style="max-width:700px; margin-top:20px;"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch("/stats")
+.then(res => res.json())
+.then(data => {
+    new Chart(document.getElementById("usersChart"), {
+        type: "bar",
+        data: {
+            labels: ["Total Users", "Avg Accuracy"],
+            datasets: [{
+                label: "Statistics",
+                data: [data.total_users, data.avg_accuracy]
+            }]
+        }
+    });
+});
+</script>
+
+{% endblock %}

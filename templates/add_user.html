@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h3>Add New User</h3>
+
+    <form method="POST">
+        <input class="form-control mb-3" name="name" placeholder="Name">
+        <input class="form-control mb-3" name="email" placeholder="Email">
+        <input class="form-control mb-3" name="phone" placeholder="Phone">
+        <input class="form-control mb-3" name="college" placeholder="College">
+
+        <button class="btn btn-primary">Add</button>
+    </form>
+</div>
+{% endblock %}

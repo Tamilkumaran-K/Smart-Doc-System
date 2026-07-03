@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow-lg border-0 p-4 rounded-4">
+<form id="uploadForm" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control">
+        <small id="name_conf" class="text-muted"></small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-control">
+        <small id="email_conf" class="text-muted"></small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input type="text" id="phone" name="phone" class="form-control">
+        <small id="phone_conf" class="text-muted"></small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">College</label>
+        <input type="text" id="college" name="college" class="form-control">
+        <small id="college_conf" class="text-muted"></small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Upload File</label>
+        <input type="file" id="file" name="file" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mb-2">Upload & Extract</button>
+    <button type="button" id="confirmBtn" class="btn btn-success w-100">Confirm & Save</button>
+
+</form>
+</div>
+
+{% endblock %}

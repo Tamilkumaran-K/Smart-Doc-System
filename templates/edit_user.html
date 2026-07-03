@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h3>Edit User</h3>
+
+    <form method="POST">
+        <input class="form-control mb-3" name="name" value="{{ user[1] }}">
+        <input class="form-control mb-3" name="email" value="{{ user[2] }}">
+        <input class="form-control mb-3" name="phone" value="{{ user[3] }}">
+        <input class="form-control mb-3" name="college" value="{{ user[4] }}">
+
+        <button class="btn btn-success">Update</button>
+    </form>
+</div>
+{% endblock %}
